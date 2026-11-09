@@ -4,12 +4,17 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title data-t-zh="委派式递归自我改进 · Xinrun Wang">Delegative Recursive Self-Improvement · Xinrun Wang</title>
-<meta name="description" content="How agents can turn task-solving experience into reusable mechanisms, and use those mechanisms to improve their ability to build new capabilities." />
+<meta name="description" content="Delegative RSI as a second stage of the agent era: agents experiment to make tasks work, build reliable low-cost delegates, and progressively reduce their own involvement." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" />
 <link rel="stylesheet" href="../assets/css/style.css?v=20261001b" />
 <script src="../assets/js/main.js?v=20261001b"></script>
+<style>
+  .cost-figure { margin: 1.6rem 0; }
+  .cost-figure img { display: block; width: 100%; }
+  .cost-figure figcaption { margin-top: .65rem; color: var(--text-muted); font-size: .88rem; line-height: 1.65; }
+</style>
 </head>
 <body id="top">
 
@@ -38,39 +43,42 @@
 
     <article>
       <header class="post-header">
-        <p class="post-eyebrow" lang="en">Research perspective · Delegative RSI</p>
-        <p class="post-eyebrow" lang="zh">研究随笔 · 从委派到递归改进</p>
-        <span class="date" lang="en">Nov 3, 2026 · Updated Nov 4, 2026</span>
-        <span class="date" lang="zh">2026年11月3日 · 更新于11月4日</span>
+        <p class="post-eyebrow" lang="en">Research perspective · The second stage of the agent era</p>
+        <p class="post-eyebrow" lang="zh">研究随笔 · 智能体时代的第二阶段</p>
+        <span class="date" lang="en">Nov 3, 2026 · Updated Nov 9, 2026</span>
+        <span class="date" lang="zh">2026年11月3日 · 更新于11月9日</span>
         <h1 lang="en">Delegative Recursive Self-Improvement</h1>
         <h1 lang="zh">委派式递归自我改进</h1>
-        <p class="post-subtitle" lang="en">How agents can turn experience into executable capabilities—and use them to improve how they build the next ones.</p>
-        <p class="post-subtitle" lang="zh">将任务经验转化为可执行能力，再用这些能力改善后续能力的构建。</p>
+        <p class="post-subtitle" lang="en">First, make the task work. Then, learn to deliver it reliably at lower cost, with progressively less involvement from the agent.</p>
+        <p class="post-subtitle" lang="zh">先把任务做成，再通过反复实验构建可靠、低成本的委派机制，让智能体逐步减少自己的参与。</p>
         <ul class="tags"><li class="tag">agents</li><li class="tag">delegation</li><li class="tag">recursive self-improvement</li></ul>
       </header>
 
       <!-- ============================ English ============================ -->
       <div class="post-body" lang="en">
 
-        <p class="lede">Suppose a strong language model solves a problem today, then encounters a thousand more instances governed by the same rules tomorrow. What should remain after the first few successes? A useful outcome would be a reliable program that can handle the next instance without asking the agent to work through the whole problem again. A more ambitious outcome would be a capability that also helps the system build its next program.</p>
-        <p>This is the idea I call <strong>Delegative Recursive Self-Improvement</strong>, or <strong>Delegative RSI</strong>. An agent initially explores and solves tasks, then progressively converts the stable parts of its work into reusable executable mechanisms. The strong agent remains available for unfamiliar problems, supervision, and necessary intervention.</p>
+        <p class="lede">I see the agent era as having two stages. The ambition of the first is to build a general agent that can do everything: understand a goal, plan, use tools, recover from mistakes, and complete the task. Making that work is a substantial achievement. The second stage asks how the system can turn that achievement into a reliable capability that costs progressively less to deliver. I propose <strong>Delegative Recursive Self-Improvement</strong>, or <strong>Delegative RSI</strong>, as a mechanism for this second stage.</p>
+        <p>The first stage prioritizes capability: <em>can the agent get the task done?</em> But a solution that repeatedly calls a strong language model for planning, execution, checking, and retries can be expensive. If every new instance requires that whole process again, success leaves the system with a recurring inference bill. The second stage adds an economic objective: <em>given the required quality and reliability, what is the least costly mechanism the system can discover for completing this task?</em></p>
+        <p>There are two starting points. For a task the agent already completes, it can experiment with cheaper implementations while preserving the acceptance criteria. For a task it cannot yet complete, it can investigate failures, revise its approach, and run further experiments, with human guidance where needed, until it discovers a workable procedure. It can then turn that procedure into a delegate and continue improving it. Capability discovery and cost reduction can therefore happen in the same loop; the two stages describe priorities that can coexist within one system.</p>
         <div class="claim">
           <p><strong>Delegative Recursive Self-Improvement (Delegative RSI)</strong></p>
-          <p>A paradigm of recursive self-improvement in which an intelligent system progressively transforms its own task-solving processes into reusable mechanisms that can execute within a defined scope without continuous involvement from the originating agent. Through repeated execution, verification, and refinement, these mechanisms reduce reliance on costly reasoning and become building blocks for constructing, validating, and improving further delegations. This feedback loop enables the system to improve both its task-solving capabilities and its capacity to develop new executable capabilities.</p>
+          <p>A paradigm in which an agent repeatedly experiments to discover workable solutions and turn them into reusable delegates, seeking the lowest total cost compatible with a defined scope, quality, and reliability requirement. As delegates mature, they take over more execution and reduce the originating agent’s involvement. When those delegates also help construct, validate, and improve subsequent delegates, the system improves its own process of developing capabilities, closing a recursive feedback loop.</p>
         </div>
         <p>The definition describes a proposed mechanism of improvement. Whether a particular system realizes those benefits is an empirical question. The key hypothesis is that accumulated executable capabilities can improve the process by which further capabilities are developed.</p>
 
-        <h2><span class="no">I</span>From successful execution to a reusable capability</h2>
+        <h2><span class="no">I</span>Experiment until it works, then make it cheaper</h2>
         <p>Consider an agent preparing a recurring experimental report. On its first attempt, it may inspect unfamiliar files, clarify the required statistics with a person, write analysis code, produce figures, and repair mistakes. Completing the report is already useful. The next opportunity is to turn the stable parts of that work into a procedure that accepts new data.</p>
         <p>One successful run rarely establishes the full procedure. Repeated execution reveals which decisions depend on the input, which rules remain fixed, and where exceptions arise. The system can then parameterize the workflow, add input checks and error handling, and evaluate it on independent cases before allowing it to take over.</p>
+        <p>Suppose the first report fails because files use inconsistent units. The agent diagnoses the failure, proposes a normalization rule, and tests it on further files. Once the report works, it compares ways to automate parsing, calculation, and checking. A good delegate captures what those experiments taught the system and meets the acceptance criteria at lower cost. It might be a deterministic program, a specialized workflow, or a small model combined with tools; its form follows the task.</p>
         <ol>
-          <li><strong>Solve:</strong> use the strong agent, with human guidance where needed, to complete unfamiliar tasks.</li>
+          <li><strong>Discover:</strong> use the strong agent to propose, test, and revise solutions until an unfamiliar task can be completed, within an explicit exploration budget.</li>
           <li><strong>Extract:</strong> identify reusable rules and separate them from instance-specific choices.</li>
           <li><strong>Validate:</strong> test or prove the candidate’s behavior within a stated scope.</li>
           <li><strong>Delegate:</strong> route suitable future instances to the executable mechanism.</li>
-          <li><strong>Refine:</strong> use failures and changed requirements to revise, replace, or retire it.</li>
+          <li><strong>Refine:</strong> compare alternatives on cost and reliability; use failures and changed requirements to revise, replace, or retire the delegate.</li>
         </ol>
         <p>A <em>delegate</em> here is a program or workflow with a defined input contract, expected outputs, dependencies, and an acceptance procedure. A recorded execution trace alone does not supply those guarantees. For suitable tasks, the deployed component can be the resulting program; the full agent does not have to remain in every execution path.</p>
+        <p>“Lowest cost” is an optimization objective under those constraints. In practice, the system searches for the best validated candidate it can find within budget; it need not prove a global minimum. Failed experiments count toward that budget, and a task may remain unsolved when the budget is exhausted.</p>
 
         <h2><span class="no">II</span>Supervision without repeating all the reasoning</h2>
         <p>Independent execution is relative to a scope. A reporting program may handle a documented schema while rejecting unknown units or missing fields. A rejected input can return to the strong agent for diagnosis. That intervention may produce a one-off answer, a repaired delegate, or a newly recognized task family.</p>
@@ -124,8 +132,25 @@ Build new capabilities ← reuse delegates
         <p>A learned compiler is therefore one route to Delegative RSI, rather than a prerequisite. The central requirement is the feedback from accumulated capabilities into subsequent capability construction. Model training can strengthen that feedback, but its contribution should be measured separately from improvements due to tools and libraries.</p>
         <p>Success on familiar templates would establish only a limited form of transfer. New compositions, rule systems, and task families provide stronger tests. When synthesis or validation fails, the system can return to the strong agent; those calls remain part of its measured cost.</p>
 
-        <h2><span class="no">VII</span>When does delegation pay?</h2>
-        <p>A correct delegate can still be a poor investment for a task that appears once. Let <code>G</code> be its generation and initial validation cost, <code>E</code> its execution cost per instance, <code>L</code> the direct strong-agent cost per instance, and <code>N</code> the number of instances served before revision.</p>
+        <h2><span class="no">VII</span>Why cost can rise before it falls</h2>
+        <p>The cost trajectory I expect for a suitable recurring task is an initial rise followed by a decline. Early on, the agent must learn how to solve the task through exploration, failed attempts, and repair. During delegate construction, it does additional work: generating candidates, running experiments, comparing alternatives, and validating their behavior. The system can temporarily spend more than it would by simply continuing direct execution. This is the investment phase.</p>
+        <p>Once a delegate is dependable, more instances pass through it with inexpensive checks and fewer calls to the strong agent. Further refinement can reduce fallback and maintenance costs. The strong agent’s share of routine execution declines, potentially reaching zero for a stable task within the delegate’s supported scope. That transfer of work is the mechanism behind the falling side of the curve.</p>
+        <figure class="cost-figure">
+          <a href="../picture/delegative-rsi/cost-curve-en.svg" aria-label="Open the full-size cost curve">
+            <img src="../picture/delegative-rsi/cost-curve-en.svg" width="900" height="580" loading="lazy" decoding="async" alt="Conceptual cost curve across learning, delegate construction, and reuse. Cost per comparable batch rises during exploration and validation, then falls to a lower level as delegates take over and strong-agent involvement declines." />
+          </a>
+          <figcaption>Learning and delegate construction require upfront investment. As validated delegates take over routine work, agent involvement and cost per comparable batch decline. The curve illustrates a proposed trajectory at comparable workload and quality, including development costs; it does not depict cumulative spending or measured results.</figcaption>
+        </figure>
+        <table>
+          <thead><tr><th scope="col">Phase</th><th scope="col">Main work</th><th scope="col">Expected cost pattern</th></tr></thead>
+          <tbody>
+            <tr><td>Learn to solve</td><td>The agent explores, fails, and repairs its approach.</td><td>Exploration increases spending before reliable completion is established.</td></tr>
+            <tr><td>Build the delegate</td><td>The agent designs, compares, and validates reusable candidates.</td><td>Development adds an upfront cost alongside ongoing execution.</td></tr>
+            <tr><td>Delegate and refine</td><td>The delegate handles routine work; the agent intervenes on exceptions.</td><td>Cost per completed task falls as agent involvement and fallback decline.</td></tr>
+          </tbody>
+        </table>
+        <p>The rise and fall refers to spending per comparable batch of work, including development, at a fixed workload and quality target. After successful reuse begins, the upfront investment can also be spread across more completions, lowering the average cost per completed task. Cumulative spending continues to increase. Before a task has any successful completions, report exploration spending and success rate separately. This is a proposed trajectory, not a guaranteed smooth curve: new task families or changed requirements can trigger another round of investment.</p>
+        <p>A correct delegate can still be a poor investment for a task that appears once. Let <code>G</code> be the upfront discovery, experimentation, generation, and initial validation cost attributed to the delegate, <code>E</code> its execution cost per instance, <code>L</code> the direct strong-agent cost per instance, and <code>N</code> the number of instances served before revision.</p>
         <pre><code>Direct reasoning:  N × L
 Basic delegation:  G + N × E
 
@@ -143,38 +168,42 @@ G + N × (E + O + F) + M</code></pre>
         <p>Those systems should begin with the same model, initial tools, task sequence, and resource accounting. At checkpoints, evaluate on held-out tasks using a fixed construction budget. Compare a frozen initial library, accumulated delegates available only for execution, and the full feedback loop. Ablations of reusable validators and construction tools can help identify which components produce an improvement.</p>
         <p>Separate new instances of known tasks, unseen compositions, and tasks requiring held-out rules or abstractions. Inputs used to select or repair programs must stay separate from final evaluation. If compiler training is added, report it as a distinct experimental condition.</p>
         <p>Measure delegated task coverage, accuracy, generation and validation cost, execution and supervision cost, fallback frequency, human intervention, and maintenance. Most importantly, measure the cost and success rate of constructing delegates for new tasks as prior experience accumulates. Repeated runs and varied task orders would help distinguish a durable effect from a favorable sequence.</p>
+        <p>To test the second-stage account, track the trajectory as well as the final result: spending per fixed batch, cumulative spending, cost per successful completion, and the fraction of instances requiring strong-agent intervention. Separate tasks that already worked at the start from tasks first solved through experimentation. For the former, ask whether cost falls at matched reliability; for the latter, first establish the capability gain, then measure its cost of reuse. The experiment should reveal whether the initial investment is recovered and whether the agent actually becomes less necessary in routine execution.</p>
         <p>Evidence for Delegative RSI would be an improvement in later capability construction attributable to the reusable mechanisms, after accounting for their full cost. If only repeated-instance execution improves, we have demonstrated useful delegation. If construction does not improve, the stronger recursive claim remains unsupported.</p>
 
         <h2><span class="no">IX</span>What remains for the strong agent?</h2>
-        <p>The strong agent can progressively focus on discovering abstractions, resolving unfamiliar cases, and improving the mechanisms that handle routine work. Its role shifts as the system’s reliable executable capabilities grow. No claim that every task can be compiled is required.</p>
+        <p>As delegates mature, the complex agent can occupy a progressively smaller share of the execution path and, for some stable tasks, disappear from that path altogether. It remains available to discover abstractions, solve unfamiliar problems, and build or repair delegates. The system retains the capability while reducing how often it must invoke the expensive machinery that originally discovered it.</p>
         <p>Some tasks change too quickly to repay synthesis. Others lack a sufficiently clear specification, an affordable checker, or a suitable abstraction. These remain reasons to involve the strong agent or a person, and their involvement still needs appropriate evidence of success.</p>
-        <div class="coda"><p>The question that began as “When to delegate?” becomes a question about how a system develops: can it turn experience into dependable executable capabilities, then use those capabilities to improve how it builds the next ones? Delegative RSI names that proposed feedback loop. Its promise should be judged by the reliable task coverage it enables and the full cost of getting there.</p></div>
-        <div class="disclosure"><p><b>About this essay</b>Originally published as <i>When to Delegate?</i> on 3 November 2026; revised on 4 November 2026 to develop Delegative RSI. The definition, examples, and experimental design express a research proposal, not reported benchmark results. AI assisted with drafting and preparing the English and Chinese versions.</p></div>
+        <div class="coda"><p>The first stage of the agent era asks the agent to make the task work. The second asks it to discover how that capability can be delivered reliably at the lowest achievable cost. Delegative RSI is my proposal for that transition: invest in experiments, turn what works into delegates, and use those delegates to improve the next round of capability building. Cost may rise while the system learns and constructs; it can fall as the resulting mechanisms take over. Progress is visible both in what the system can do and in how little continuing involvement it requires from the strong agent.</p></div>
+        <div class="disclosure"><p><b>About this essay</b>Originally published as <i>When to Delegate?</i> on 3 November 2026; revised on 4 November to develop Delegative RSI, and on 9 November 2026 to frame it as a second stage of the agent era and explain the cost trajectory. The definition, examples, and experimental design express a research proposal, not reported benchmark results. AI assisted with drafting and preparing the English and Chinese versions.</p></div>
 
       </div>
 
       <!-- ============================= 中文 ============================== -->
       <div class="post-body" lang="zh">
 
-        <p class="lede">假设一个强语言模型今天解决了一个问题，明天又遇到一千个遵循同样规则的新实例。最初几次成功之后，系统应该留下什么？一种有价值的产物，是一个可靠的程序，让下一个实例不必再由智能体完整推理一遍。更进一步，这个程序还可以帮助系统构建下一个程序。</p>
-        <p>我把这个想法称为<strong>委派式递归自我改进</strong>，英文为 <strong>Delegative Recursive Self-Improvement</strong>，简称 <strong>Delegative RSI</strong>。智能体最初负责探索和求解任务，随后逐步把工作中稳定的部分转化为可复用的执行机制。强智能体则继续负责陌生问题、监督与必要的干预。</p>
+        <p class="lede">我倾向于把智能体时代（Agent Era）理解为两个阶段。第一阶段的愿望，是构建一个什么都能做的通用 Agent：理解目标、规划步骤、调用工具、修正错误，最终把任务做成。能够走到这一步，本身就是重要的进展。第二阶段进一步追问：系统怎样把这种成功转化为可靠的能力，并让提供这项能力的成本越来越低？我提出的<strong>委派式递归自我改进</strong>，英文为 <strong>Delegative Recursive Self-Improvement</strong>，简称 <strong>Delegative RSI</strong>，就是实现这个第二阶段的一种机制。</p>
+        <p>第一阶段优先回答能力问题：<em>Agent 能不能把任务打通？</em>但如果规划、执行、检查和重试都需要反复调用强语言模型，完成任务就可能伴随高昂的推理成本。每个新实例都重新走一遍完整流程，意味着成功之后仍然要持续支付这笔费用。第二阶段因此增加了一个经济性目标：<em>在满足质量与可靠性要求的前提下，系统能够找到的、完成这项任务的最低成本机制是什么？</em></p>
+        <p>这里有两种起点。对于已经能打通的任务，Agent 可以通过实验比较更便宜的实现，同时保持原有验收标准。对于原来还做不成的任务，它可以分析失败、调整方法、反复实验，必要时接受人的指导，直到找到可行流程，再把这个流程变成 Delegate，并继续优化。因此，发现能力和降低成本可以发生在同一个闭环里；这两个阶段描述的是同一系统中可以并存的两种发展重心。</p>
         <div class="claim">
           <p><strong>委派式递归自我改进的定义</strong></p>
-          <p>一种递归自我改进范式：智能系统逐步将自身的任务求解过程转化为可复用的机制，使这些机制能够在明确的适用范围内执行，而无须原智能体持续参与。通过反复执行、验证与改进，这些机制降低了系统对高成本推理的依赖，并成为构建、验证和改进后续委派机制的基础组件。这一反馈闭环使系统既能改善任务求解能力，也能提升开发新可执行能力的能力。</p>
+          <p>一种递归自我改进范式：Agent 通过反复实验发现可行解，并将其转化为可复用的 Delegate，在明确的适用范围、质量和可靠性要求下，寻找总成本最低的实现。随着 Delegate 成熟，它们逐步接管执行，减少原 Agent 的参与。当这些 Delegate 又被用于构建、验证和改进后续 Delegate 时，系统开发新能力的过程本身也得到改善，由此形成递归反馈闭环。</p>
         </div>
         <p>这个定义描述的是一种拟议的改进机制。具体系统能否实现这些收益，仍然需要实验回答。核心假设是：积累的可执行能力，可以进一步改善后续能力的开发过程。</p>
 
-        <h2><span class="no">一</span>从成功执行到可复用能力</h2>
+        <h2><span class="no">一</span>通过实验把任务做成，再让它更便宜</h2>
         <p>考虑一个定期生成实验报告的智能体。第一次执行时，它可能需要检查陌生的数据文件，向人确认统计要求，编写分析代码，生成图表，并修正错误。完成报告已经有价值；接下来的机会，是把其中稳定的部分转化为能够接收新数据的程序。</p>
         <p>一次成功通常不足以确立完整的求解过程。反复执行会逐渐暴露哪些决策依赖输入，哪些规则保持不变，以及哪里会出现例外。系统由此可以将工作流参数化，加入输入检查和异常处理，并在独立样例上评估，再让程序接管相应任务。</p>
+        <p>例如，第一份报告因为不同文件使用了不同单位而失败。Agent 先诊断原因，提出单位归一化规则，再用更多文件检验。报告能够生成之后，它继续比较解析、计算和检查环节的自动化方案。一个好的 Delegate，应当把这些实验中学到的方法保留下来，并以更低成本满足验收要求。它可以是确定性程序、专用工作流，也可以是小模型与工具的组合；具体形式由任务决定。</p>
         <ol>
-          <li><strong>求解：</strong>由强智能体完成陌生任务，必要时接受人的指导。</li>
+          <li><strong>发现：</strong>由强智能体在明确的探索预算内提出、测试和修正方案，直到陌生任务能够完成。</li>
           <li><strong>提取：</strong>识别可复用规则，将它们与具体实例的选择区分开。</li>
           <li><strong>验证：</strong>在明确的适用范围内，测试或证明候选程序的行为。</li>
           <li><strong>委派：</strong>把后续符合条件的实例交给可执行机制。</li>
-          <li><strong>改进：</strong>根据失败和需求变化，修改、替换或淘汰已有机制。</li>
+          <li><strong>改进：</strong>比较不同方案的成本与可靠性，并根据失败和需求变化，修改、替换或淘汰已有机制。</li>
         </ol>
         <p>本文所说的 <em>delegate（委派程序）</em>，是一个具有明确输入约定、预期输出、依赖条件和验收方式的程序或工作流。单纯保存一次执行轨迹，并不能提供这些保证。对于合适的任务，最终部署的可以是生成的程序，无须让完整的智能体持续参与每一次执行。</p>
+        <p>“最低成本”是在上述约束下的优化目标。实践中，系统寻找的是预算内能够发现并验证的最佳方案，不必先证明全局最优。失败实验同样计入预算；预算耗尽时，任务也可能仍未解决。</p>
 
         <h2><span class="no">二</span>监督如何避免重复全部推理？</h2>
         <p>独立执行总是相对于适用范围而言的。一个报告程序可以处理文档中规定的数据格式，同时拒绝未知单位或字段缺失的输入。被拒绝的输入可以交回强智能体诊断。这次干预可能产生一个临时答案、一个修复后的程序，或者一个新识别出的任务家族。</p>
@@ -227,8 +256,25 @@ G + N × (E + O + F) + M</code></pre>
         <p>因此，学习式编译器是实现委派式递归自我改进的一条路径，并非前提。核心要求是：积累的能力能够反馈到后续能力构建中。模型训练可以增强这种反馈，但它的贡献应当与工具和程序库带来的改善分别测量。</p>
         <p>只在熟悉模板上成功，只能说明有限的迁移能力。新的组合、规则体系和任务家族提供了更强的检验。合成或验证失败时，系统可以回到强智能体，但这些调用仍然属于需要测量的成本。</p>
 
-        <h2><span class="no">七</span>委派什么时候才划算？</h2>
-        <p>即使程序正确，对于只出现一次的任务，构建它也可能不划算。设 <code>G</code> 为生成与初次验证成本，<code>E</code> 为每个实例的执行成本，<code>L</code> 为强智能体直接处理每个实例的成本，<code>N</code> 为程序需要修改之前处理的实例数。</p>
+        <h2><span class="no">七</span>为什么成本会先上升，再下降？</h2>
+        <p>对于适合反复执行的任务，我预期成本会经历一个先升后降的过程。最初，Agent 要通过探索、失败和修正，先学会怎样把任务做成。进入 Delegate 构建阶段，它又增加了生成候选方案、反复实验、比较实现和验证行为的工作。因此，系统在一段时间内的支出，可能比继续让 Agent 直接执行还要高。这是前期投资。</p>
+        <p>当 Delegate 足够可靠之后，越来越多的实例可以由它配合低成本检查直接完成，无须再调用强 Agent。继续优化还可以减少回退与维护开销。强 Agent 在常规执行中的占比逐渐下降；对于适用范围内的稳定任务，这个占比甚至可以降到零。工作逐步转交给 Delegate，正是成本曲线开始下降的原因。</p>
+        <figure class="cost-figure">
+          <a href="../picture/delegative-rsi/cost-curve-zh.svg" aria-label="查看完整尺寸的成本曲线图">
+            <img src="../picture/delegative-rsi/cost-curve-zh.svg" width="900" height="580" loading="lazy" decoding="async" alt="成本先升后降的概念曲线：从学习与试错，到构建与验证 Delegate，再到委派与优化。每批任务成本在前期探索和验证时上升，随后随 Delegate 接管、强 Agent 参与减少而下降，并维持在较低水平。" />
+          </a>
+          <figcaption>学习与构建 Delegate 需要前期投入。经过验证的 Delegate 逐步接管常规工作后，Agent 的参与和每批任务成本随之下降。图中表示工作量与质量要求可比时、包含开发投入的预期成本变化；累计支出仍然增加，曲线并非实测数据。</figcaption>
+        </figure>
+        <table>
+          <thead><tr><th scope="col">阶段</th><th scope="col">主要工作</th><th scope="col">预期成本变化</th></tr></thead>
+          <tbody>
+            <tr><td>先学会求解</td><td>Agent 探索、试错并修正方法。</td><td>可靠完成任务之前，探索投入不断增加。</td></tr>
+            <tr><td>构建 Delegate</td><td>Agent 设计、比较并验证可复用方案。</td><td>持续执行任务的同时，还要支付前期开发成本。</td></tr>
+            <tr><td>委派并持续优化</td><td>Delegate 承担常规执行，Agent 处理例外。</td><td>随着 Agent 参与和回退减少，单位任务成本下降。</td></tr>
+          </tbody>
+        </table>
+        <p>这里“先升后降”的，是在工作量与质量目标可比的条件下，每批任务包含开发投入的支出。开始成功复用之后，前期投入还可以摊到更多次完成上，使平均每次完成的成本下降。累计已经花掉的钱仍然会增加。对于一次都还没有成功的任务，应先分别记录探索支出与成功率。这是一条需要验证的预期轨迹；新任务家族或需求变化，都可能带来新一轮投入，曲线未必平滑。</p>
+        <p>即使程序正确，对于只出现一次的任务，构建它也可能不划算。设 <code>G</code> 为归属于该 Delegate 的前期解法发现、实验、生成与初次验证成本，<code>E</code> 为每个实例的执行成本，<code>L</code> 为强智能体直接处理每个实例的成本，<code>N</code> 为程序需要修改之前处理的实例数。</p>
         <pre><code>直接推理的成本：N × L
 基本委派成本：  G + N × E
 
@@ -246,13 +292,14 @@ G + N × (E + O + F) + M</code></pre>
         <p>这些系统应从相同模型、初始工具、任务序列和资源核算规则出发。在若干检查点，使用固定的构建预算评估未见任务。比较冻结的初始程序库、只允许执行复用的积累程序库，以及完整的反馈闭环。通过移除可复用验证器或构建工具的消融实验，可以进一步定位改善来自哪些组件。</p>
         <p>评估应区分已知任务的新实例、未见组合，以及需要未见规则或抽象的任务。用于选择或修复程序的输入必须与最终评估分开。如果加入编译器训练，应当将其作为独立的实验条件报告。</p>
         <p>需要测量委派覆盖率、准确率、生成与验证成本、执行与监督成本、回退频率、人工干预及维护开销。最重要的是，随着先前经验积累，为新任务构建委派程序的成本和成功率如何变化。重复实验并改变任务顺序，有助于区分稳定效果与有利序列带来的偶然收益。</p>
+        <p>要检验第二阶段的主张，还需要记录整个过程：固定批次的支出、累计支出、每次成功完成的成本，以及需要强 Agent 介入的实例比例。将一开始就能完成的任务，与通过实验才首次打通的任务分开：前者检验同等可靠性下是否降低成本，后者先确认能力增长，再测量复用成本。实验应当揭示前期投入能否收回，以及常规执行是否确实越来越少依赖 Agent。</p>
         <p>支持委派式递归自我改进的证据，应当是在计入全部成本之后，能够归因于这些可复用机制的后续能力构建改善。如果只有重复实例的执行变好了，我们证明了有价值的委派；如果构建过程没有改善，更强的递归主张就仍然缺乏支持。</p>
 
         <h2><span class="no">九</span>强智能体还需要做什么？</h2>
-        <p>强智能体可以逐步把工作集中到发现抽象、处理陌生情况，以及改善负责常规任务的机制上。随着可靠的可执行能力增长，它的角色也随之变化。这个思路不要求每一项任务最终都能被编译。</p>
+        <p>随着 Delegate 成熟，复杂 Agent 在执行链条中所占的比重可以越来越小；对于某些稳定任务，它甚至可以完全退出执行链条。它仍然可以负责发现抽象、解决陌生问题，以及构建和修复 Delegate。系统保留了做事的能力，同时减少对最初发现这种能力的昂贵机制的持续调用。</p>
         <p>有些任务变化太快，无法收回合成成本；有些任务缺乏足够明确的规格、成本可接受的检查器或合适的抽象。这些仍然是需要强智能体或人参与的原因，而他们的参与也需要相应的成功证据。</p>
-        <div class="coda"><p>最初的“何时委派”，由此变成了关于系统如何发展的追问：系统能否把经验转化为可靠的可执行能力，再利用这些能力改善下一项能力的构建？委派式递归自我改进为这个拟议的反馈闭环命名。它的价值，应当由可靠任务覆盖范围的变化，以及实现这种变化的全部成本来判断。</p></div>
-        <div class="disclosure"><p><b>写作说明</b>本文最初于 2026 年 11 月 3 日以《何时委派？》为题发表，2026 年 11 月 4 日修订，进一步展开委派式递归自我改进。定义、例子与实验设计用于表达研究提案，不代表已经取得的基准测试结果。AI 参与了起草与中英文两个版本的准备。</p></div>
+        <div class="coda"><p>智能体时代的第一阶段，是让 Agent 把任务做成；第二阶段，是让它找到以尽可能低的成本可靠提供这项能力的方法。Delegative RSI 是我对这一转变的提议：先投入实验，把可行方法变成 Delegate，再让这些 Delegate 帮助构建下一轮能力。系统在学习和构建时，成本可能上升；当成果逐步接管执行，成本就有机会下降。进步既体现为系统能做更多事情，也体现为完成这些事情越来越少需要强 Agent 的持续参与。</p></div>
+        <div class="disclosure"><p><b>写作说明</b>本文最初于 2026 年 11 月 3 日以《何时委派？》为题发表，11 月 4 日修订并展开委派式递归自我改进，2026 年 11 月 9 日进一步将其定位为智能体时代的第二阶段，并解释成本先升后降的过程。定义、例子与实验设计用于表达研究提案，不代表已经取得的基准测试结果。AI 参与了起草与中英文两个版本的准备。</p></div>
 
       </div>
 
